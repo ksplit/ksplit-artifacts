@@ -1,12 +1,17 @@
 #!/bin/bash
 
-ARTIFACTS_HOME="${HOME}/ksplit-artifacts"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+KSPLIT_ROOT="${KSPLIT_ROOT:-$(cd "${SCRIPT_DIR}/../../.." && pwd)}"
+
+ARTIFACTS_HOME="${ARTIFACTS_HOME:-${KSPLIT_ROOT}/ksplit/artifacts}"
 MSR_ARTIFACT="${ARTIFACTS_HOME}/msr"
 
-BASE_DIR="/opt/ksplit"
+BASE_DIR="${KSPLIT_ROOT}"
 BFLANK_BUILD="${BASE_DIR}/bflank/build"
 
-LVD_LINUX="${BASE_DIR}/lvd-linux"
+LVD_LINUX="${LPD_LINUX_ROOT:-${BASE_DIR}/lpd-linux}"
 LVD_DOMAINS="${LVD_LINUX}/lcd-domains"
 TEST_MODS="${LVD_DOMAINS}/test_mods"
 

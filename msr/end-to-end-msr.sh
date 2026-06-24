@@ -1,16 +1,21 @@
 #!/bin/bash
 
-ARTIFACTS_HOME="${HOME}/ksplit-artifacts"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+KSPLIT_ROOT="${KSPLIT_ROOT:-$(cd "${SCRIPT_DIR}/../../.." && pwd)}"
+
+ARTIFACTS_HOME="${ARTIFACTS_HOME:-${KSPLIT_ROOT}/ksplit/artifacts}"
 MSR_ARTIFACT="${ARTIFACTS_HOME}/msr"
 MSR_BOILERPLATE="${MSR_ARTIFACT}/msr_autogen"
 
-BASE_DIR="/opt/ksplit"
-BCFILES="${BASE_DIR}/bc-files"
+BASE_DIR="${KSPLIT_ROOT}"
+BCFILES="${BCFILES_ROOT:-${BASE_DIR}/bc-files}"
 MSR_BC="${BCFILES}/arch_x86/msr/"
 
 BFLANK_BUILD="${BASE_DIR}/bflank/build"
 
-LVD_LINUX="${BASE_DIR}/lvd-linux"
+LVD_LINUX="${LPD_LINUX_ROOT:-${BASE_DIR}/lpd-linux}"
 LVD_DOMAINS="${LVD_LINUX}/lcd-domains"
 TEST_MODS="${LVD_DOMAINS}/test_mods"
 
@@ -19,7 +24,7 @@ BOOT_KO="${MSR_AUTOGEN_BUILD_DIR}/boot/lcd_test_mod_msr_autogen_boot.ko"
 KLCD_KO="${MSR_AUTOGEN_BUILD_DIR}/msr_klcd/lcd_test_mod_msr_autogen_msr_klcd.ko"
 LCD_KO="${MSR_AUTOGEN_BUILD_DIR}/msr_lcd/lcd_test_mod_msr_autogen_msr_lcd.ko"
 
-IDLC_BIN="${BASE_DIR}/lcds-idl/build/idlc"
+IDLC_BIN="${IDLC_BIN:-${BASE_DIR}/lcds-idl/build/idlc}"
 
 chown() {
   USER=$(id -u -n)
